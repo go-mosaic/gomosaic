@@ -21,27 +21,33 @@ const (
 // defaultBuckets задают границы гистограммы длительности запросов (в секундах):
 // от 5 мс до 10 с, что покрывает p95/p99 для HTTP-запросов.
 const (
-	bucket5ms    = 0.005
-	bucket10ms   = 0.01
-	bucket25ms   = 0.025
-	bucket50ms   = 0.05
-	bucket100ms  = 0.1
-	bucket250ms  = 0.25
-	bucket500ms  = 0.5
-	bucket1s     = 1
-	bucket2500ms = 2.5
-	bucket5s     = 5
-	bucket10s    = 10
+	bucket5ms     = 0.005
+	bucket10ms    = 0.01
+	bucket25ms    = 0.025
+	bucket50ms    = 0.05
+	bucket100ms   = 0.1
+	bucket250ms   = 0.25
+	bucket500ms   = 0.5
+	bucket1000ms  = 1
+	bucket1500ms  = 1.5
+	bucket2000ms  = 2.0
+	bucket2500ms  = 2.5
+	bucket3000ms  = 3
+	bucket4000ms  = 4
+	bucket5000ms  = 5
+	bucket7500ms  = 7.5
+	bucket10000ms = 10
 )
 
 var defaultBuckets = []float64{
 	bucket5ms, bucket10ms, bucket25ms, bucket50ms, bucket100ms,
-	bucket250ms, bucket500ms, bucket1s, bucket2500ms, bucket5s, bucket10s,
+	bucket250ms, bucket500ms, bucket1000ms, bucket1500ms, bucket2000ms,
+	bucket2500ms, bucket3000ms, bucket4000ms, bucket5000ms, bucket7500ms,
+	bucket10000ms,
 }
 
-// generator генерирует общую часть файла метрик: buckets, структуру-хранилище
-// векторов, конструктор и метод observe. Различия между роутерами выносятся в
-// Strategy.GenerateReturn.
+// generator генерирует общую часть файла метрик.
+// Различия между роутерами выносятся в Strategy.GenerateReturn.
 type generator struct {
 	f        *gomosaic.GoFile
 	strategy Strategy
